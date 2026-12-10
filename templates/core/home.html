@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hanumate Namah | A Divine Devotional Space</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">॥ हनुमते नमः ॥</a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#devotion">Devotion</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+
+            <p class="welcome">A JOURNEY OF FAITH AND DEVOTION</p>
+
+            <h1>॥ श्री हनुमते नमः ॥</h1>
+
+            <h2>Welcome to Hanumate Namah</h2>
+
+            <p class="description">
+                A peaceful digital sanctuary dedicated to Lord Hanuman.
+                Discover devotion, wisdom, strength and inner peace.
+            </p>
+
+            <a href="#devotion" class="primary-button">
+                Explore Devotion
+            </a>
+
+        </section>
+
+        <section class="about" id="about">
+            <p class="section-label">OUR PURPOSE</p>
+            <h2>A Space for Bhakti</h2>
+
+            <p>
+                Let every prayer bring peace, every verse bring wisdom,
+                and every remembrance bring us closer to devotion.
+            </p>
+        </section>
+
+        <section class="devotion" id="devotion">
+            <p class="section-label">EXPLORE</p>
+            <h2>Your Devotional Journey</h2>
+
+            <div class="cards">
+
+                <article class="card">
+                    <h3>Hanuman Chalisa</h3>
+                    <p>Read and understand the sacred verses.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Naam Jap</h3>
+                    <p>Remember the divine name with devotion.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Hanuman Katha</h3>
+                    <p>Explore inspiring stories and teachings.</p>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>॥ जय श्री राम ॥ जय हनुमान ॥</p>
+        <p>© <span id="year"></span> Hanumate Namah</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>
