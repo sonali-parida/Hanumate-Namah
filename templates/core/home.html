@@ -1,88 +1,85 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Hanumate Namah | A Divine Devotional Space</title>
+{% extends 'core/base.html' %}
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
+{% block title %}
+Home | Hanumate Namah
+{% endblock %}
 
-<body>
+{% block content %}
 
-    <header class="navbar">
-        <a href="/" class="logo">॥ हनुमते नमः ॥</a>
+<section class="hero-section" id="home">
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#devotion">Devotion</a>
-        </nav>
-    </header>
+    <div class="container text-center">
 
-    <main>
-        <section class="hero" id="home">
+        <p class="hero-label">
+            A JOURNEY OF FAITH AND DEVOTION
+        </p>
 
-            <p class="welcome">A JOURNEY OF FAITH AND DEVOTION</p>
+        <h1>॥ श्री हनुमते नमः ॥</h1>
 
-            <h1>॥ श्री हनुमते नमः ॥</h1>
+        <h2>Welcome to Hanumate Namah</h2>
 
-            <h2>Welcome to Hanumate Namah</h2>
+        <p class="hero-description">
+            A peaceful digital sanctuary dedicated to Lord Hanuman.
+            Discover devotion, wisdom, strength and inner peace.
+        </p>
 
-            <p class="description">
-                A peaceful digital sanctuary dedicated to Lord Hanuman.
-                Discover devotion, wisdom, strength and inner peace.
-            </p>
+        <a href="#devotion" class="btn btn-divine">
+            Explore Devotion
+        </a>
 
-            <a href="#devotion" class="primary-button">
-                Explore Devotion
-            </a>
+    </div>
 
-        </section>
+</section>
 
-        <section class="about" id="about">
-            <p class="section-label">OUR PURPOSE</p>
-            <h2>A Space for Bhakti</h2>
+<section class="about-section" id="about">
+    <div class="container text-center">
 
-            <p>
-                Let every prayer bring peace, every verse bring wisdom,
-                and every remembrance bring us closer to devotion.
-            </p>
-        </section>
+        <p class="section-label">OUR PURPOSE</p>
 
-        <section class="devotion" id="devotion">
-            <p class="section-label">EXPLORE</p>
-            <h2>Your Devotional Journey</h2>
+        <h2>A Space for Bhakti</h2>
 
-            <div class="cards">
+        <p>
+            Let every prayer bring peace, every verse bring wisdom,
+            and every remembrance bring us closer to devotion.
+        </p>
 
-                <article class="card">
+    </div>
+</section>
+
+<section class="devotion-section" id="devotion">
+    <div class="container text-center">
+
+        <p class="section-label">EXPLORE</p>
+
+        <h2>Your Devotional Journey</h2>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+                <div class="devotion-card">
                     <h3>Hanuman Chalisa</h3>
                     <p>Read and understand the sacred verses.</p>
-                </article>
+                </div>
+            </div>
 
-                <article class="card">
+            <div class="col-md-4">
+                <div class="devotion-card">
                     <h3>Naam Jap</h3>
                     <p>Remember the divine name with devotion.</p>
-                </article>
+                </div>
+            </div>
 
-                <article class="card">
+            <div class="col-md-4">
+                <div class="devotion-card">
                     <h3>Hanuman Katha</h3>
                     <p>Explore inspiring stories and teachings.</p>
-                </article>
-
+                </div>
             </div>
-        </section>
-    </main>
 
-    <footer>
-        <p>॥ जय श्री राम ॥ जय हनुमान ॥</p>
-        <p>© <span id="year"></span> Hanumate Namah</p>
-    </footer>
+        </div>
 
-    <script src="{% static 'js/script.js' %}"></script>
+    </div>
+</section>
 
-</body>
-</html>
+{% endblock %}

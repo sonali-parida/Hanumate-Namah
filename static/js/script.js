@@ -1,11 +1,5 @@
-// Get the current year from the computer.
+/* HANUMATE NAMAH
+   Custom JavaScript
+*/
 
-const currentYear = new Date().getFullYear();
-
-// Find the HTML element with the ID "year".
-
-const yearElement = document.getElementById("year");
-
-// Display the current year.
-
-yearElement.textContent = currentYear;
+// Future interactive features will be added here.

@@ -1,4 +1,7 @@
-/* 1. Global design settings */
+
+/* =========================================
+   HANUMATE NAMAH - GLOBAL DESIGN SYSTEM
+========================================= */
 
 :root {
     --brown: #24140f;
@@ -9,7 +12,7 @@
     --muted: #c6b49d;
 }
 
-/* 2. Basic reset */
+/* GLOBAL RESET */
 
 * {
     margin: 0;
@@ -26,185 +29,513 @@ body {
     color: var(--cream);
     font-family: Georgia, serif;
     line-height: 1.7;
+    overflow-x: hidden;
 }
 
-/* 3. Navigation bar */
+/* =========================================
+   NAVIGATION BAR
+========================================= */
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 8%;
-    background: var(--brown);
+.site-navbar {
+    background-color: var(--brown);
     border-bottom: 1px solid rgba(214, 173, 96, 0.3);
+    padding: 18px 0;
 }
 
-.logo {
-    color: var(--gold);
-    text-decoration: none;
-    font-size: 22px;
+.brand-name {
+    color: var(--gold) !important;
+    font-size: 23px;
     font-weight: bold;
+    letter-spacing: 1px;
 }
 
-nav {
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
+.site-navbar .nav-link {
     color: var(--cream);
-    text-decoration: none;
-    transition: color 0.3s;
+    margin-left: 18px;
+    font-size: 15px;
+    transition: color 0.3s ease;
 }
 
-nav a:hover {
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus {
     color: var(--gold);
 }
 
-/* 4. Hero section */
+.site-navbar .navbar-toggler {
+    border-color: var(--gold);
+}
 
-.hero {
+.site-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.15rem rgba(214, 173, 96, 0.3);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
     min-height: 85vh;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 80px 20px;
     text-align: center;
-    padding: 60px 20px;
 
-    background:
-        radial-gradient(
-            circle at center,
-            #58301d 0%,
-            #24140f 48%,
-            #160d0a 100%
-        );
+    background: radial-gradient(
+        circle at center,
+        #58301d 0%,
+        #24140f 48%,
+        #160d0a 100%
+    );
 }
 
-.welcome,
+.hero-label,
 .section-label {
     color: var(--gold);
     letter-spacing: 4px;
     font-size: 12px;
+    font-weight: 600;
 }
 
-.hero h1 {
+.hero-section h1 {
     color: var(--gold);
-    font-size: clamp(36px, 7vw, 70px);
+    font-size: clamp(36px, 7vw, 72px);
     margin: 25px 0;
 }
 
-.hero h2 {
+.hero-section h2 {
+    color: var(--cream);
     font-size: clamp(24px, 4vw, 36px);
-    margin-bottom: 15px;
 }
 
-.description {
+.hero-description {
     color: var(--muted);
-    max-width: 600px;
-    margin-bottom: 30px;
+    max-width: 650px;
+    margin: 20px auto 30px;
 }
 
-/* 5. Button */
+/* =========================================
+   DIVINE BUTTON
+========================================= */
 
-.primary-button {
+.btn-divine {
     display: inline-block;
-    padding: 12px 28px;
-    background: var(--vermilion);
-    color: white;
-    text-decoration: none;
+    background-color: var(--vermilion);
+    color: #ffffff;
+    border: 1px solid var(--vermilion);
     border-radius: 30px;
-    transition: 0.3s;
+    padding: 12px 30px;
+    text-decoration: none;
+    transition: all 0.3s ease;
 }
 
-.primary-button:hover {
-    background: var(--gold);
+.btn-divine:hover {
+    background-color: var(--gold);
+    border-color: var(--gold);
     color: var(--dark-brown);
     transform: translateY(-3px);
 }
 
-/* 6. About and devotion sections */
+/* =========================================
+   ABOUT SECTION
+========================================= */
 
-.about,
-.devotion {
-    padding: 80px 8%;
+.about-section {
+    padding: 80px 20px;
     text-align: center;
+    background-color: var(--dark-brown);
 }
 
-.about h2,
-.devotion h2 {
+.about-section h2 {
     color: var(--gold);
-    font-size: 32px;
     margin: 15px 0;
 }
 
-.about p:not(.section-label) {
+.about-section p:not(.section-label) {
+    color: var(--muted);
     max-width: 700px;
     margin: auto;
+}
+
+/* =========================================
+   DEVOTION SECTION
+========================================= */
+
+.devotion-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #1d100c;
+}
+
+.devotion-section h2 {
+    color: var(--gold);
+    margin: 15px 0;
+}
+
+.devotion-card {
+    background-color: var(--brown);
+    border: 1px solid rgba(214, 173, 96, 0.3);
+    border-radius: 12px;
+    padding: 35px 20px;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.devotion-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.devotion-card h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.devotion-card p {
     color: var(--muted);
 }
 
-/* 7. Devotional cards */
+/* =========================================
+   FOOTER
+========================================= */
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin-top: 40px;
+.site-footer {
+    background-color: var(--brown);
+    border-top: 1px solid rgba(214, 173, 96, 0.2);
+    padding: 35px 20px 20px;
+    text-align: center;
+    color: var(--muted);
 }
 
-.card {
-    padding: 35px 20px;
-    background: var(--brown);
-    border: 1px solid rgba(214, 173, 96, 0.3);
-    border-radius: 12px;
-    transition: 0.3s;
-}
-
-.card h3 {
+.site-footer h5 {
     color: var(--gold);
     margin-bottom: 12px;
 }
 
-.card p {
+.site-footer p {
+    margin-bottom: 8px;
+}
+
+.site-footer .copyright {
+    font-size: 13px;
+    margin-top: 20px;
     color: var(--muted);
 }
 
-.card:hover {
-    transform: translateY(-8px);
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+    .site-navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .site-navbar .navbar-nav {
+        padding-top: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section {
+        min-height: 75vh;
+        padding: 65px 18px;
+    }
+
+    .hero-label,
+    .section-label {
+        letter-spacing: 2px;
+        font-size: 11px;
+    }
+
+    .about-section,
+    .devotion-section {
+        padding: 60px 18px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================
+   INNER DEVOTIONAL PAGES
+========================================= */
+
+.inner-page {
+    min-height: 80vh;
+    padding: 90px 20px;
+    background:
+        radial-gradient(
+            circle at top,
+            #58301d 0%,
+            var(--dark-brown) 65%
+        );
+}
+
+.inner-page h1 {
+    color: var(--gold);
+    font-size: clamp(32px, 5vw, 52px);
+    margin: 25px 0;
+}
+
+.page-description {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.content-panel {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 45px 30px;
+    background: rgba(36, 20, 15, 0.85);
+    border: 1px solid rgba(214, 173, 96, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.content-panel h2 {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.content-panel p {
+    color: var(--muted);
+}
+
+.sanskrit-text {
+    color: var(--gold) !important;
+    font-size: 22px;
+    margin: 30px 0;
+}
+
+
+/* =========================================
+   HANUMAN CHALISA READING EXPERIENCE
+========================================= */
+
+.chalisa-page {
+    min-height: 85vh;
+    padding: 80px 20px;
+    background:
+        radial-gradient(
+            circle at top,
+            #58301d 0%,
+            var(--dark-brown) 65%
+        );
+}
+
+.chalisa-heading {
+    margin-bottom: 55px;
+}
+
+.chalisa-heading h1 {
+    color: var(--gold);
+    font-size: clamp(32px, 5vw, 52px);
+    margin: 25px 0;
+}
+
+.chalisa-heading p:not(.section-label) {
+    color: var(--muted);
+}
+
+.reading-toolbar {
+    max-width: 850px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--gold);
+}
+
+.reading-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.reading-button {
+    background: var(--brown);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reading-button:hover {
+    background: var(--gold);
+    color: var(--dark-brown);
+}
+
+.verse-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.verse-card {
+    background: rgba(36, 20, 15, 0.92);
+    border: 1px solid rgba(214, 173, 96, 0.3);
+    border-radius: 14px;
+    padding: 35px;
+    margin-bottom: 22px;
+    text-align: center;
+    transition: border-color 0.3s ease;
+}
+
+.verse-card:hover {
     border-color: var(--gold);
 }
 
-/* 8. Footer */
-
-footer {
-    padding: 25px;
-    text-align: center;
-    background: var(--brown);
-    color: var(--muted);
+.verse-number {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
 }
 
-/* 9. Responsive design */
+.verse-hindi {
+    color: var(--cream);
+    font-size: var(--verse-font-size, 24px);
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
 
-@media (max-width: 768px) {
+.verse-divider {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+}
 
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
+.verse-meaning {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.chalisa-note {
+    color: var(--gold);
+    margin-top: 45px;
+    font-size: 20px;
+}
+
+@media (max-width: 576px) {
+
+    .verse-card {
+        padding: 25px 16px;
     }
 
-    nav {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
+    .verse-hindi {
+        line-height: 1.8;
     }
 
-    .cards {
-        grid-template-columns: 1fr;
-    }
+}
 
-    .about,
-    .devotion {
-        padding: 55px 6%;
-    }
+/* =================================
+   READING PROGRESS BAR
+================================= */
+
+.reading-progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(214, 173, 96, 0.15);
+    z-index: 1100;
+}
+
+.reading-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.1s linear;
+    box-shadow: 0 0 8px rgba(214, 173, 96, 0.6);
+}
+
+
+/* =================================
+   CHALISA SECTION HEADINGS
+================================= */
+
+.verse-section-heading {
+    text-align: center;
+    margin: 65px 0 35px;
+}
+
+.verse-section-heading span {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.verse-section-heading h2 {
+    color: var(--cream);
+    font-size: clamp(23px, 4vw, 32px);
+    margin-bottom: 10px;
+}
+
+.verse-section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.verse-hindi {
+    font-family: "Noto Sans Devanagari", sans-serif;
+    font-weight: 500;
+}
+
+
+/* =================================
+   MULTILINGUAL VERSE CONTENT
+================================= */
+
+.verse-translations {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.translation-item {
+    padding: 15px 18px;
+    margin-top: 12px;
+    background: rgba(245, 234, 215, 0.04);
+    border-left: 2px solid var(--gold);
+    border-radius: 5px;
+}
+
+.translation-label {
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.translation-item p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.odia-translation p {
+    font-family: "Noto Sans Oriya", sans-serif;
+    font-size: 17px;
+}
+
+.verse-audio {
+    margin-top: 20px;
+}
+
+.verse-audio audio {
+    width: 100%;
+    max-width: 400px;
 }

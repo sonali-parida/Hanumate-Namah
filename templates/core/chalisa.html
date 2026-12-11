@@ -1,0 +1,180 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}
+Hanuman Chalisa | Hanumate Namah
+{% endblock %}
+
+{% block content %}
+
+<section class="chalisa-page">
+
+    <!-- Reading progress indicator -->
+    <div class="reading-progress-track">
+        <div class="reading-progress-bar" id="readingProgress"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- Page heading -->
+        <div class="text-center chalisa-heading">
+            <p class="section-label">A SACRED JOURNEY OF DEVOTION</p>
+
+            <h1>॥ श्री हनुमान चालीसा ॥</h1>
+
+            <p>
+                Read, reflect and understand the divine verses
+                dedicated to Lord Hanuman.
+            </p>
+        </div>
+
+        <!-- Reading controls -->
+        <div class="reading-toolbar">
+            <span>Reading Mode</span>
+
+            <div class="reading-controls">
+                <button type="button"
+                        class="reading-button"
+                        id="decreaseFont"
+                        aria-label="Decrease font size">
+                    A−
+                </button>
+
+                <button type="button"
+                        class="reading-button"
+                        id="increaseFont"
+                        aria-label="Increase font size">
+                    A+
+                </button>
+            </div>
+        </div>
+
+        <!-- Doha section -->
+        <div class="verse-container" id="verseContainer">
+
+            <div class="verse-section-heading">
+                <span>॥ दोहा ॥</span>
+                <h2>Opening Doha</h2>
+                <p>The opening verses of Hanuman Chalisa</p>
+            </div>
+
+            {% for verse in dohas %}
+
+            <article class="verse-card">
+
+                <div class="verse-number">
+                    Doha · {{ verse.number }}
+                </div>
+
+                <h3 class="verse-hindi">
+                    {{ verse.hindi }}
+                </h3>
+
+                <div class="verse-divider"></div>
+
+               <div class="verse-translations">
+
+    <div class="translation-item">
+        <span class="translation-label">English Meaning</span>
+        <p>{{ verse.english_meaning }}</p>
+    </div>
+
+    {% if verse.odia_meaning %}
+    <div class="translation-item odia-translation">
+        <span class="translation-label">ଓଡ଼ିଆ ଅର୍ଥ</span>
+        <p>{{ verse.odia_meaning }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+{% if verse.audio %}
+<div class="verse-audio">
+    <audio controls preload="none">
+        <source src="{{ verse.audio.url }}">
+        Your browser does not support audio playback.
+    </audio>
+</div>
+{% endif %}
+
+            </article>
+
+            {% empty %}
+
+            <p class="text-center">No Doha verses available.</p>
+
+            {% endfor %}
+
+
+            <!-- Chaupai section -->
+            <div class="verse-section-heading">
+                <span>॥ चौपाई ॥</span>
+                <h2>Hanuman Chalisa Chaupai</h2>
+                <p>The verses praising Lord Hanuman</p>
+            </div>
+
+            {% for verse in chaupais %}
+
+            <article class="verse-card">
+
+                <div class="verse-number">
+                    Chaupai · {{ verse.number }}
+                </div>
+
+                <h3 class="verse-hindi">
+                    {{ verse.hindi }}
+                </h3>
+
+                <div class="verse-divider"></div>
+
+               <div class="verse-translations">
+
+    <div class="translation-item">
+        <span class="translation-label">English Meaning</span>
+        <p>{{ verse.english_meaning }}</p>
+    </div>
+
+    {% if verse.odia_meaning %}
+    <div class="translation-item odia-translation">
+        <span class="translation-label">ଓଡ଼ିଆ ଅର୍ଥ</span>
+        <p>{{ verse.odia_meaning }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+{% if verse.audio %}
+<div class="verse-audio">
+    <audio controls preload="none">
+        <source src="{{ verse.audio.url }}">
+        Your browser does not support audio playback.
+    </audio>
+</div>
+{% endif %}
+
+            </article>
+
+            {% empty %}
+
+            <p class="text-center">No Chaupai verses available.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Closing message -->
+        <div class="text-center chalisa-note">
+            <p>॥ जय श्री राम ॥</p>
+            <p>॥ जय हनुमान ॥</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/chalisa.js' %}"></script>
+{% endblock %}
